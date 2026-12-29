@@ -1,0 +1,14 @@
+# Bunnyland v1 -- minimal dependencies.
+# tkinter is part of the Python standard library on Windows, so it is
+# NOT listed here. Everything else is optional and the app degrades
+# gracefully without it (see README.md).
+#
+# Required for SMTC (Spotify / browser / VLC now-playing on Windows):
+winrt>=2.0
+# CPU / RAM / battery / network counters:
+psutil>=5.9
+# Optional system-tray icon only:
+pystray>=0.19
+Pillow>=10.0
+# Build a single .exe on Windows (dev machine only):
+PyInstaller>=6.0
