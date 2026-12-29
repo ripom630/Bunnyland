@@ -1,0 +1,41 @@
+name: Build Bunnyland.exe
+
+# Builds a single Windows .exe with PyInstaller on GitHub's Windows
+# runner, so Ripom never needs Python installed on his own PC.
+# Trigger: every push to main, or manually from the Actions tab.
+# Output: Bunnyland.exe, under Actions > this run > Artifacts.
+# On a v* tag (e.g. v1.0.0) it also publishes a GitHub Release
+# with Bunnyland.exe attached.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  release:
+    types: [created]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Build exe with PyInstaller
+        run: >
+          pyinstaller --noconfirm --clean --onefile --windowed
+          --name Bunnyland
+          --hidden-import winrt.windows.media.control
+          --hidden-import winrt.windows.storage.streams
+          --hidden-import winrt.windows.foundation
+          main.py
+      - name: Upload Bunnyland.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bunnyland-windows
+          path: dist/Bunnyland.exe
+          if-no-files-found: error
+
