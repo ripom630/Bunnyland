@@ -4,7 +4,10 @@
 # gracefully without it (see README.md).
 #
 # Required for SMTC (Spotify / browser / VLC now-playing on Windows):
-winrt>=2.0
+# NOTE: the old PyPI package name "winrt" no longer has any versions
+# (pip: "No matching distribution found for winrt>=2.0"), so use
+# "pywinrt" instead - it provides the same `winrt` module.
+pywinrt>=2.0
 # CPU / RAM / battery / network counters:
 psutil>=5.9
 # Optional system-tray icon only:
