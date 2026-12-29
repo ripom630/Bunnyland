@@ -4,10 +4,16 @@
 # gracefully without it (see README.md).
 #
 # Required for SMTC (Spotify / browser / VLC now-playing on Windows):
-# NOTE: the old PyPI package name "winrt" no longer has any versions
-# (pip: "No matching distribution found for winrt>=2.0"), so use
-# "pywinrt" instead - it provides the same `winrt` module.
-pywinrt>=2.0
+# PyWinRT 4.x split into one package per Windows namespace - there is
+# NO single "winrt" or "pywinrt" package on PyPI any more (both give
+# "No matching distribution found"). Install the namespaces the code
+# imports from; each brings winrt-runtime with it.
+#   winrt.windows.media.control  -> winrt-Windows.Media
+#   winrt.windows.storage.streams -> winrt-Windows.Storage.Streams
+#   winrt.windows.foundation     -> winrt-Windows.Foundation
+winrt-Windows.Media
+winrt-Windows.Storage.Streams
+winrt-Windows.Foundation
 # CPU / RAM / battery / network counters:
 psutil>=5.9
 # Optional system-tray icon only:
