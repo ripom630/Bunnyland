@@ -1,18 +1,12 @@
 name: Build Bunnyland.exe
 
-# Builds a single Windows .exe with PyInstaller on GitHub's Windows
-# runner, so Ripom never needs Python installed on his own PC.
-# Trigger: every push to main, or manually from the Actions tab.
-# Output: Bunnyland.exe, under Actions > this run > Artifacts.
-# On a v* tag (e.g. v1.0.0) it also publishes a GitHub Release
-# with Bunnyland.exe attached.
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  release:
-    types: [created]
+
+permissions:
+  contents: write
 
 jobs:
   build-windows:
@@ -38,4 +32,10 @@ jobs:
           name: Bunnyland-windows
           path: dist/Bunnyland.exe
           if-no-files-found: error
-
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Bunnyland v1.0
+          body: "First release - Bunnyland, a free Dynamic Island app for Windows. Download Bunnyland.exe and run it. No Python needed. SmartScreen will warn because it is unsigned - click More info, then Run anyway."
+          files: dist/Bunnyland.exe
