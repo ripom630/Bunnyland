@@ -5,8 +5,9 @@ uses for the volume-key media flyout, so it sees Spotify, YouTube in
 Chrome/Edge/Brave, VLC, Apple Music, Media Player, foobar2000, etc.
 without any login or per-app API key.
 
-The `winrt` package is optional: ``pip install winrt`` on Windows.
-If it is missing (or this is not Windows) the manager falls back to
+The PyWinRT packages are optional: on Windows install them with
+``pip install winrt-Windows.Media winrt-Windows.Storage.Streams winrt-Windows.Foundation``.
+If they are missing (or this is not Windows) the manager falls back to
 Manual mode, where the user types the song title/artist and Bunnyland
 keeps its own play position timer.
 """
